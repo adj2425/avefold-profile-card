@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Abi David James · Full Stack Developer</title>
+  <meta name="description" content="Personal profile card for Abi David James, Full Stack Developer." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("avefold-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #efe8dc;
+      --bg-glow: #f7f1e6;
+      --card: #fffdf8;
+      --ink: #1c1915;
+      --muted: #5e574c;
+      --line: #e3dacb;
+      --accent: #0d6b52;
+      --accent-soft: #e5f3ee;
+      --accent-ink: #084c3a;
+      --chip: #f4efe6;
+      --shadow: 0 24px 50px rgba(48, 36, 18, 0.12);
+      --fold: #d9cbb6;
+      --ok: #0d6b52;
+      --focus: #0d6b52;
+      --danger: #8f2d2d;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #12110f;
+      --bg-glow: #1b1916;
+      --card: #1c1a17;
+      --ink: #f6f1e8;
+      --muted: #b7b0a4;
+      --line: #332f29;
+      --accent: #8fd9b8;
+      --accent-soft: #1d332b;
+      --accent-ink: #c8f0de;
+      --chip: #26231f;
+      --shadow: 0 24px 50px rgba(0, 0, 0, 0.38);
+      --fold: #3a342c;
+      --ok: #8fd9b8;
+      --focus: #8fd9b8;
+      --danger: #f0a8a8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; max-width: 100%; }
+    body { overflow-x: clip; }
+
+    body {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, var(--bg-glow), transparent 60%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    button, a { font: inherit; }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 8px;
+      z-index: 5;
+    }
+    .skip:focus { top: 12px; }
+
+    .page {
+      width: min(980px, calc(100% - 32px));
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand strong {
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px 8px 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .theme-toggle:focus-visible,
+    .skill:focus-visible,
+    .tab:focus-visible,
+    .action:focus-visible,
+    .link:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .toggle-track {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: transform 180ms ease;
+    }
+
+    html[data-theme="dark"] .toggle-knob { transform: translateX(18px); }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      border-style: solid;
+      border-width: 0 42px 42px 0;
+      border-color: transparent var(--bg) transparent transparent;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(225deg, var(--fold) 50%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      min-height: 560px;
+    }
+
+    .layout > * { min-width: 0; }
+
+    .identity {
+      padding: 32px 28px;
+      border-right: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 70%, transparent), transparent 42%);
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--card);
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    html[data-theme="dark"] .avatar { color: #10261e; }
+
+    h1 {
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      line-height: 1.05;
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    .role {
+      margin: 0 0 14px;
+      color: var(--accent-ink);
+      font-weight: 650;
+    }
+
+    .place {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent);
+    }
+
+    .meta {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .main { padding: 32px 32px 28px; }
+
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 58ch;
+      overflow-wrap: anywhere;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .skill {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--chip);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .skill[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .skill b { display: block; margin-bottom: 4px; }
+    .skill span { color: var(--muted); font-size: 0.82rem; }
+
+    .skill-detail {
+      min-height: 3.2em;
+      margin: 0 0 22px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--card);
+      border-color: var(--ink);
+    }
+
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .project h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .project p { margin: 0 0 10px; color: var(--muted); }
+    .project ul { margin: 0; padding-left: 18px; color: var(--ink); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .action, .link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border-radius: 12px;
+      padding: 0 14px;
+      text-decoration: none;
+    }
+
+    .action {
+      border: 0;
+      background: var(--accent);
+      color: #f7fffb;
+      cursor: pointer;
+    }
+
+    html[data-theme="dark"] .action { color: #10261e; }
+
+    .link {
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--chip);
+    }
+
+    .toast {
+      color: var(--ok);
+      font-size: 0.9rem;
+      min-height: 1.2em;
+    }
+
+    .toast.error { color: var(--danger); }
+
+    @media (max-width: 760px) {
+      .page { width: calc(100% - 20px); padding-top: 16px; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .topbar { flex-wrap: wrap; }
+      .identity { border-right: 0; border-bottom: 1px solid var(--line); padding: 26px 20px 20px; }
+      .main { padding: 22px 20px 24px; }
+      .skills { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; }
+      .card::before, .card::after { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toggle-knob { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#profile">Skip to profile</a>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Profile card</strong>
+        <span>Full stack profile</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
+        <span id="themeLabel">Dark mode</span>
+      </button>
+    </header>
+
+    <article class="card" id="profile">
+      <div class="layout">
+        <section class="identity" aria-label="Identity">
+          <div class="avatar" aria-hidden="true">AJ</div>
+          <h1>Abi David James</h1>
+          <p class="role">Full Stack Developer</p>
+          <p class="place">Chennai, Tamil Nadu, India</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span> Open to new roles</p>
+          <div class="meta">
+            <span id="localTime">Local time loading…</span>
+            <span>React.js · Python · Node.js</span>
+          </div>
+        </section>
+
+        <section class="main">
+          <p class="lead">I build and ship production web apps and AI-assisted products, from interface to API, database, and deployment.</p>
+
+          <h2 id="skillsHeading">Technical skills</h2>
+          <div class="skills" role="group" aria-labelledby="skillsHeading">
+            <button class="skill" type="button" data-skill="react" aria-pressed="true">
+              <b>React.js</b>
+              <span>Interfaces</span>
+            </button>
+            <button class="skill" type="button" data-skill="python" aria-pressed="false">
+              <b>Python</b>
+              <span>Services</span>
+            </button>
+            <button class="skill" type="button" data-skill="node" aria-pressed="false">
+              <b>Node.js</b>
+              <span>APIs</span>
+            </button>
+          </div>
+          <p class="skill-detail" id="skillDetail" aria-live="polite">React.js: I use it to build responsive product interfaces, including the billing screens in Billzzyy and the career workflows in RoleCraft.</p>
+
+          <h2>Selected work</h2>
+          <div class="tabs" role="tablist" aria-label="Projects">
+            <button class="tab" type="button" role="tab" id="tab-billzzyy" aria-controls="projectPanel" aria-selected="true">Billzzyy</button>
+            <button class="tab" type="button" role="tab" id="tab-rolecraft" aria-controls="projectPanel" aria-selected="false">RoleCraft</button>
+          </div>
+          <div class="project" id="projectPanel" role="tabpanel" aria-labelledby="tab-billzzyy">
+            <h3>Billzzyy</h3>
+            <p>AI-powered billing and business management platform.</p>
+            <ul>
+              <li>Billing, inventory, barcode scanning, and sales analytics</li>
+              <li>Supabase auth, row-level security, and Razorpay subscriptions</li>
+              <li>Live at billzzyy.com</li>
+            </ul>
+          </div>
+
+          <div class="actions">
+            <button class="action" id="copyEmail" type="button">Copy email</button>
+            <a class="link" href="https://abidavidjames.online" target="_blank" rel="noreferrer">Portfolio</a>
+            <a class="link" href="https://github.com/adj2425" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="link" href="https://www.linkedin.com/in/abi-david-james-8b154a373" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+          <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("themeToggle");
+      var themeLabel = document.getElementById("themeLabel");
+      var skillDetail = document.getElementById("skillDetail");
+      var skillButtons = Array.prototype.slice.call(document.querySelectorAll(".skill"));
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+      var panel = document.getElementById("projectPanel");
+      var copyEmail = document.getElementById("copyEmail");
+      var toast = document.getElementById("toast");
+      var localTime = document.getElementById("localTime");
+      var email = "abidavidjames739@gmail.com";
+
+      var skills = {
+        react: "React.js: I use it to build responsive product interfaces, including the billing screens in Billzzyy and the career workflows in RoleCraft.",
+        python: "Python: I use it for backend and service work, including application logic on the KreupAI products Daftar and ManithPro.",
+        node: "Node.js: I use it for REST APIs, authentication-aware backend services, and real-time features such as Socket.IO."
+      };
+
+      var projects = {
+        billzzyy: {
+          tab: "tab-billzzyy",
+          title: "Billzzyy",
+          summary: "AI-powered billing and business management platform.",
+          points: [
+            "Billing, inventory, barcode scanning, and sales analytics",
+            "Supabase auth, row-level security, and Razorpay subscriptions",
+            "Live at billzzyy.com"
+          ]
+        },
+        rolecraft: {
+          tab: "tab-rolecraft",
+          title: "RoleCraft",
+          summary: "AI-powered job application and career assistant.",
+          points: [
+            "Job-description analysis, ATS scoring, and resume optimization",
+            "Interview preparation, skill-gap roadmaps, and application tracking",
+            "Live at rolecraft.in"
+          ]
+        }
+      };
+
+      function currentTheme() {
+        return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        var dark = theme === "dark";
+        toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        themeLabel.textContent = dark ? "Light mode" : "Dark mode";
+        try { localStorage.setItem("avefold-theme", theme); } catch (e) {}
+      }
+
+      function renderProject(key) {
+        var project = projects[key];
+        panel.setAttribute("aria-labelledby", project.tab);
+        panel.innerHTML =
+          "<h3></h3><p></p><ul></ul>";
+        panel.querySelector("h3").textContent = project.title;
+        panel.querySelector("p").textContent = project.summary;
+        var list = panel.querySelector("ul");
+        project.points.forEach(function (point) {
+          var item = document.createElement("li");
+          item.textContent = point;
+          list.appendChild(item);
+        });
+      }
+
+      function showToast(message, isError) {
+        toast.textContent = message;
+        toast.classList.toggle("error", Boolean(isError));
+      }
+
+      function updateClock() {
+        var now = new Date();
+        localTime.textContent = "Chennai time: " + now.toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "numeric",
+          minute: "2-digit"
+        });
+      }
+
+      applyTheme(currentTheme());
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      toggle.addEventListener("click", function () {
+        applyTheme(currentTheme() === "dark" ? "light" : "dark");
+      });
+
+      skillButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          skillButtons.forEach(function (other) {
+            other.setAttribute("aria-pressed", other === button ? "true" : "false");
+          });
+          skillDetail.textContent = skills[button.getAttribute("data-skill")];
+        });
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (other) {
+            other.setAttribute("aria-selected", other === tab ? "true" : "false");
+          });
+          renderProject(tab.id === "tab-rolecraft" ? "rolecraft" : "billzzyy");
+        });
+      });
+
+      function fallbackCopy(value) {
+        var area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        var copied = false;
+        try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+        document.body.removeChild(area);
+        return copied ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+      }
+
+      function copyText(value) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(value).catch(function () {
+            return fallbackCopy(value);
+          });
+        }
+        return fallbackCopy(value);
+      }
+
+      copyEmail.addEventListener("click", function () {
+        copyText(email).then(function () {
+          showToast("Email copied: " + email, false);
+        }).catch(function () {
+          showToast("Could not copy automatically. Email: " + email, true);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
